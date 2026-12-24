@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "OTP Verification",
+    "slug": "otp-verification",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "android": {
+      "package": "com.otpverification.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.otpverification.app"
+    },
+    "plugins": [
+      "expo-status-bar"
+    ]
+  }
+}
