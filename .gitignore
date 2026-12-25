@@ -20,10 +20,11 @@ node_modules/
 mobile/node_modules/
 .expo/
 mobile/.expo/
-mobile/dist/
 mobile/android/
 mobile/ios/
 mobile/.expo-shared/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.vercel
+.env*
