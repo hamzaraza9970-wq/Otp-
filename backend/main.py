@@ -120,6 +120,22 @@ def startup() -> None:
     initialize_database()
 
 
+@app.get("/")
+def root():
+    return {
+        "name": app.title,
+        "status": "ok",
+        "docs": "/docs",
+        "health": "/api/health",
+    }
+
+
+@app.get("/api/health")
+def health():
+    initialize_database()
+    return {"status": "ok"}
+
+
 def utcnow() -> int:
     return int(time.time())
 
