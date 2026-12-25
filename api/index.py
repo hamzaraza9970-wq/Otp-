@@ -3,10 +3,11 @@ import sys
 from pathlib import Path
 
 
-BACKEND_DIR = Path(__file__).resolve().parent.parent / "backend"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+BACKEND_DIR = PROJECT_ROOT / "backend"
 sys.path.insert(0, str(BACKEND_DIR))
 
 os.environ.setdefault("OTP_DB_PATH", "/tmp/otp.db")
 os.environ.setdefault("OTP_CONFIG_PATH", "/tmp/gateway.json")
 
-from main import app
+from main import app as app
