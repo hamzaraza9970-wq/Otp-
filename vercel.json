@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm --prefix mobile install && npm --prefix mobile run build:web",
+  "buildCommand": "cd mobile && npm install && npm run build:web",
   "outputDirectory": "mobile/dist",
   "rewrites": [
     {
