@@ -2,7 +2,7 @@ const configuredUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
 
 export const API_URL =
   configuredUrl?.replace(/\/$/, "") ||
-  "http://10.0.2.2:8000";
+  "https://otp-nu-plum.vercel.app";
 
 async function request(path, { method = "GET", body, adminPin } = {}) {
   const headers = { Accept: "application/json", "Content-Type": "application/json" };
