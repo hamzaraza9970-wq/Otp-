@@ -15,15 +15,7 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import OtpInput from "./src/components/OtpInput";
 import { api } from "./src/api";
-
-const COUNTRIES = [
-  { code: "+1", name: "United States / Canada", flag: "🇺🇸" },
-  { code: "+44", name: "United Kingdom", flag: "🇬🇧" },
-  { code: "+91", name: "India", flag: "🇮🇳" },
-  { code: "+971", name: "United Arab Emirates", flag: "🇦🇪" },
-  { code: "+61", name: "Australia", flag: "🇦🇺" },
-  { code: "+27", name: "South Africa", flag: "🇿🇦" },
-];
+import { COUNTRIES } from "./src/countries";
 
 const STEP_NAMES = [
   "Primary Signup Verification",
@@ -89,6 +81,7 @@ function Header({ onDashboard, onAdmin, title = "Secure Verify" }) {
 export default function App() {
   const [country, setCountry] = useState(COUNTRIES[0]);
   const [countryModal, setCountryModal] = useState(false);
+  const [countrySearch, setCountrySearch] = useState("");
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [session, setSession] = useState(null);
@@ -301,7 +294,10 @@ export default function App() {
       <Text style={styles.label}>Phone number</Text>
       <View style={styles.phoneRow}>
         <Pressable
-          onPress={() => setCountryModal(true)}
+          onPress={() => {
+            setCountrySearch("");
+            setCountryModal(true);
+          }}
           style={styles.countryButton}
           accessibilityLabel="Select country code"
         >
@@ -419,6 +415,12 @@ export default function App() {
     );
   };
 
+  const normalizedCountrySearch = countrySearch.trim().toLowerCase();
+  const filteredCountries = COUNTRIES.filter((item) =>
+    item.name.toLowerCase().includes(normalizedCountrySearch) ||
+    item.code.replace("+", "").includes(normalizedCountrySearch.replace("+", ""))
+  );
+
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar barStyle="dark-content" backgroundColor="#FFFFFF" />
@@ -433,20 +435,35 @@ export default function App() {
         <Pressable style={styles.modalBackdrop} onPress={() => setCountryModal(false)}>
           <View style={styles.bottomSheet}>
             <Text style={styles.modalTitle}>Select country</Text>
-            {COUNTRIES.map((item) => (
-              <Pressable
-                key={item.code}
-                onPress={() => {
-                  setCountry(item);
-                  setCountryModal(false);
-                }}
-                style={styles.countryRow}
-              >
-                <Text style={styles.flag}>{item.flag}</Text>
-                <Text style={styles.countryName}>{item.name}</Text>
-                <Text style={styles.countryCode}>{item.code}</Text>
-              </Pressable>
-            ))}
+            <TextInput
+              value={countrySearch}
+              onChangeText={setCountrySearch}
+              placeholder="Search country or dial code"
+              placeholderTextColor="#94A3B8"
+              style={styles.countrySearch}
+              autoCorrect={false}
+            />
+            <ScrollView
+              keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator={false}
+              style={styles.countryList}
+            >
+              {filteredCountries.map((item) => (
+                <Pressable
+                  key={`${item.name}-${item.code}`}
+                  onPress={() => {
+                    setCountry(item);
+                    setCountrySearch("");
+                    setCountryModal(false);
+                  }}
+                  style={styles.countryRow}
+                >
+                  <Text style={styles.flag}>{item.flag}</Text>
+                  <Text style={styles.countryName}>{item.name}</Text>
+                  <Text style={styles.countryCode}>{item.code}</Text>
+                </Pressable>
+              ))}
+            </ScrollView>
           </View>
         </Pressable>
       </Modal>
@@ -662,7 +679,11 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#F8FAFC" },
+  safe: {
+    flex: 1,
+    backgroundColor: "#F8FAFC",
+    paddingTop: Platform.OS === "android" ? StatusBar.currentHeight || 24 : 0,
+  },
   header: {
     height: Platform.OS === "android" ? 64 : 56,
     paddingHorizontal: 16,
@@ -820,8 +841,21 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 22,
     borderTopRightRadius: 22,
     padding: 20,
+    maxHeight: "88%",
   },
   modalTitle: { fontSize: 20, fontWeight: "800", color: "#0F172A" },
+  countrySearch: {
+    height: 48,
+    marginTop: 14,
+    marginBottom: 4,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#CBD5E1",
+    backgroundColor: "#F8FAFC",
+    color: "#0F172A",
+  },
+  countryList: { maxHeight: 460 },
   countryRow: {
     height: 58,
     flexDirection: "row",
