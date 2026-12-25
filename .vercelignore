@@ -1,0 +1,7 @@
+.git
+.github
+mobile/node_modules
+mobile/dist
+mobile/android
+mobile/ios
+node_modules

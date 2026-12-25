@@ -7,8 +7,12 @@ from typing import Dict
 import httpx
 
 
-DB_PATH = Path(os.getenv("OTP_DB_PATH", Path(__file__).with_name("otp.db")))
-CONFIG_FILE = Path(os.getenv("OTP_CONFIG_PATH", Path(__file__).with_name("gateway.json")))
+IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+DEFAULT_DB_PATH = Path("/tmp/otp.db") if IS_VERCEL else Path(__file__).with_name("otp.db")
+DEFAULT_CONFIG_PATH = Path("/tmp/gateway.json") if IS_VERCEL else Path(__file__).with_name("gateway.json")
+
+DB_PATH = Path(os.getenv("OTP_DB_PATH", str(DEFAULT_DB_PATH)))
+CONFIG_FILE = Path(os.getenv("OTP_CONFIG_PATH", str(DEFAULT_CONFIG_PATH)))
 
 
 def get_db_connection() -> sqlite3.Connection:
